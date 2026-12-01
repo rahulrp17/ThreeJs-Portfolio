@@ -16,7 +16,7 @@ const About = () => {
       </h1>
       <div className="mt-5 flex flex-col gap-3 text-slate-500" >
         <p className='text-justify leading-9'>
-          Motivated and detail-oriented <strong >Java Full Stack Developer (Fresher)</strong> with hands-on experience in building web applications using <b> Java, Spring Boot, React.js, and MySQL</b>. Adept at writing clean code, developing <b>REST APIs,</b> and creating responsive user interfaces. Looking for an entry-level opportunity to contribute to impactful projects while growing in a collaborative software development environment.
+          Motivated and detail-oriented <strong >MERN Stack Developer (Fresher)</strong> with hands-on experience in building web applications using <b> MongoDB, Express.js, React.js, and Node.js</b>. Adept at writing clean code, developing <b>REST APIs,</b> and creating responsive user interfaces. Looking for an entry-level opportunity to contribute to impactful projects while growing in a collaborative software development environment.
         </p>
       </div>
       <div className="py-10 flex flex-col">

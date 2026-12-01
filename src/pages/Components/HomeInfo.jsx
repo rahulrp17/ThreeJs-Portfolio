@@ -10,7 +10,7 @@ const HomeInfo = ({ currentStage }) => {
         HI, I'm
         <span className="font-semibold mx-2 text-white">Rahul</span>
         👋
-        <br />A Java Full Stack Developer from India
+        <br />A MERN Stack Developer from India
       </h1>
     );
   }
@@ -18,7 +18,7 @@ const HomeInfo = ({ currentStage }) => {
     return (
       <div className="info-box mx-5 relative flex text-white flex-col  gap-3 max-w-2xl  neo-brutalism-blue pt-4 pb-8 px-8 mt-2.5 top-5">
         <p className="font-medium sm:text-xl text-center md:w-70 md:h-20">
-          Entry-level full-stack developer passionate about building modern web
+          Entry-level MERN stack developer passionate about building modern web
           apps.
         </p>
 
