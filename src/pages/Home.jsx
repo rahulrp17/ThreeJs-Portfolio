@@ -6,28 +6,49 @@ import Sky from "../pages/models/Sky";
 import Bird from "../pages/models/Bird";
 import Plane from "../pages/models/Plane";
 import HomeInfo from "./Components/HomeInfo";
+import SoundToggle from "./Components/SoundToggle";
 import sakura from "../assets/sakura.mp3";
-import soundon from "../assets/icons/soundon.png";
-import soundoff from "../assets/icons/soundoff.png";
 
 const Home = () => {
-  const audioRef = useRef(new Audio(sakura));
-  audioRef.current.volume = 0.9;
-  audioRef.current.loop = true;
-  
+  const audioRef = useRef(null);
+  if (!audioRef.current) {
+    const audio = new Audio(sakura);
+    audio.volume = 0.9;
+    audio.loop = true;
+    audio.preload = "auto";
+    audioRef.current = audio;
+  }
 
   const [isRotating, setIsRotating] = useState(false);
   const [currentStage, setCurrentStage] = useState(1);
   const [isPlayingMusic, setIsPlayingMusic] = useState(false);
 
+  // pause music when the tab is hidden or the component unmounts
   useEffect(() => {
-    if (isPlayingMusic) {
-      audioRef.current.play();
+    const audio = audioRef.current;
+    const stop = () => audio.pause();
+    document.addEventListener("visibilitychange", stop);
+    return () => {
+      document.removeEventListener("visibilitychange", stop);
+      stop();
+    };
+  }, []);
+
+  // play/pause runs inside the click handler so browsers that require user
+  // activation (Safari) still allow the audio to start
+  const toggleMusic = () => {
+    const audio = audioRef.current;
+    if (audio.paused) {
+      const started = audio.play();
+      if (started && typeof started.catch === "function") {
+        started.catch(() => setIsPlayingMusic(false));
+      }
+      setIsPlayingMusic(true);
+    } else {
+      audio.pause();
+      setIsPlayingMusic(false);
     }
-    return()=>{
-      audioRef.current.pause();
-    }
-  }, [isPlayingMusic]);
+  };
 
   const adjustPlaneScreenSize = () => {
     let screenScale, screenPosition;
@@ -102,8 +123,11 @@ const Home = () => {
           />
         </Suspense>
       </Canvas>
-      <div className="absolute bottom-15 left-10 ">
-        <img src={ !isPlayingMusic?soundoff:soundon}alt="Jukebox" onClick={() => setIsPlayingMusic(!isPlayingMusic)} className="w-15 h-15 object-contain cursor-pointer jukebox" />
+      <div className="sound-toggle-wrap">
+        <SoundToggle
+          isPlaying={isPlayingMusic}
+          onToggle={toggleMusic}
+        />
       </div>
     </div>
   );

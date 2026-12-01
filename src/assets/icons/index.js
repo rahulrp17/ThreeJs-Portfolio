@@ -24,8 +24,6 @@ import summiz from './summiz.svg'
 import threads from './threads.svg'
 import arrow from './arrow.svg'
 import contact from './contact.svg'
-import soundon from './soundon.png'
-import soundoff from './soundoff.png'
 import java from './java.svg'
 import spring from './spring.svg'
 import mySql from './mySql.svg'
@@ -62,8 +60,6 @@ export {
     threads,
     arrow,
     contact,
-    soundon,
-    soundoff,
     java,
     spring,
     mySql,
