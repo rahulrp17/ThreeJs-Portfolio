@@ -6,6 +6,7 @@ import Home from "./pages/Home";
 import About from "./pages/About";
 import Projects from "./pages/Projects";
 import Contact from "./pages/Contacts";
+import Services from "./pages/Services";
 import Footer from "./pages/Components/Footer";
 import ScrollToTop from "./ScrollTop";
 
@@ -25,6 +26,7 @@ function App() {
               <Routes>
                 <Route path="/about" element={<About />} />
                 <Route path="/projects" element={<Projects />} />
+                <Route path="/services" element={<Services />} />
                 <Route path="/contact" element={<Contact />} />
                 </Routes>
                 <Footer />

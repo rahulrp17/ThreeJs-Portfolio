@@ -55,27 +55,114 @@ export const stats = [
 export const services = [
   {
     title: "Full-stack web apps",
+    tagline: "Idea to production",
     description:
       "End-to-end MERN products: authentication, dashboards, payments and databases that stay easy to grow.",
     points: ["React + Node", "REST APIs", "MongoDB models"],
+    deliverables: ["Database model", "REST API", "Admin dashboard", "Deploy"],
+    timeline: "4–8 weeks",
+    accent: "#0072ff",
   },
   {
     title: "Front-end & UI",
+    tagline: "Pixel-accurate builds",
     description:
       "Responsive interfaces built with React and Tailwind, with motion that supports the content instead of fighting it.",
     points: ["Design systems", "Tailwind CSS", "Accessible markup"],
+    deliverables: ["Component library", "Responsive pages", "Motion polish"],
+    timeline: "2–4 weeks",
+    accent: "#00c6ff",
   },
   {
     title: "3D & motion",
+    tagline: "Pages people remember",
     description:
       "Interactive Three.js scenes and scroll animation that make a product feel alive without slowing it down.",
     points: ["Three.js", "React Three Fiber", "Framer Motion"],
+    deliverables: ["Optimised 3D scene", "Scroll choreography", "Mobile fallback"],
+    timeline: "1–3 weeks",
+    accent: "#370be8",
   },
   {
     title: "APIs & integrations",
+    tagline: "Glue that holds up",
     description:
       "JWT auth, email delivery, media uploads and AI integrations wired into clean, documented endpoints.",
     points: ["JWT", "Cloudinary", "OpenRouter AI"],
+    deliverables: ["Auth flow", "Third-party wiring", "API docs"],
+    timeline: "1–2 weeks",
+    accent: "#0092db",
+  },
+  {
+    title: "Performance & maintenance",
+    tagline: "Fast, stable, boring",
+    description:
+      "Audits and fixes for slow pages, leaking queries and brittle builds — plus ongoing care once you launch.",
+    points: ["Core Web Vitals", "Query tuning", "Bug fixes"],
+    deliverables: ["Audit report", "Optimised bundle", "Monthly support"],
+    timeline: "3–7 days",
+    accent: "#0072ff",
+  },
+  {
+    title: "Product design",
+    tagline: "Wireframe before code",
+    description:
+      "Flows, wireframes and UI direction for products that are still a sketch, so development starts from clarity.",
+    points: ["User flows", "Wireframes", "UI direction"],
+    deliverables: ["Flow map", "Hi-fi screens", "Handoff notes"],
+    timeline: "1–2 weeks",
+    accent: "#00c6ff",
+  },
+];
+
+export const serviceProcess = [
+  {
+    step: "01",
+    title: "Discover",
+    description:
+      "A short call, your goal in one sentence, and the constraints I actually need — scope, deadline, budget, existing code.",
+  },
+  {
+    step: "02",
+    title: "Shape",
+    description:
+      "Wireframes or a technical plan: data model, routes, screens and the risky parts flagged before any code is written.",
+  },
+  {
+    step: "03",
+    title: "Build",
+    description:
+      "Weekly demos on a live link. You see progress in the browser, not in a status message, from the first week.",
+  },
+  {
+    step: "04",
+    title: "Ship",
+    description:
+      "Deployment, handover notes and two weeks of free fixes so launch week does not land on you alone.",
+  },
+];
+
+export const engagements = [
+  {
+    title: "Project build",
+    price: "Fixed scope",
+    description:
+      "A defined product shipped end to end. Best for launches, redesigns and new features with a clear finish line.",
+    points: ["Written scope", "Weekly demo", "Deploy + handover"],
+  },
+  {
+    title: "Monthly retainer",
+    price: "Ongoing",
+    description:
+      "A block of hours each month for improvements, fixes and new pages without re-scoping every request.",
+    points: ["Reserved hours", "Priority replies", "Monthly summary"],
+  },
+  {
+    title: "Code & UX audit",
+    price: "One-off",
+    description:
+      "A focused review of what you already have: performance, accessibility, structure and the fixes worth doing first.",
+    points: ["Recorded walkthrough", "Ranked issue list", "Fix estimates"],
   },
 ];
 

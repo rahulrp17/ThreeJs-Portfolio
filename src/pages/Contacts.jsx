@@ -181,7 +181,7 @@ const Contact = () => {
           <div>
             <p className="ct-eyebrow">
               <span className="ct-eyebrow-line" />
-              04 / Contact
+              05 / Contact
             </p>
             <h1 className="ct-title">
               Let&apos;s build something{" "}

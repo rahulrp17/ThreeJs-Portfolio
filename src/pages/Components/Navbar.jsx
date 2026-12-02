@@ -7,7 +7,8 @@ const LINKS = [
   { to: '/', label: 'Home', index: '01' },
   { to: '/about', label: 'About', index: '02' },
   { to: '/projects', label: 'Projects', index: '03' },
-  { to: '/contact', label: 'Contact', index: '04' },
+  { to: '/services', label: 'Services', index: '04' },
+  { to: '/contact', label: 'Contact', index: '05' },
 ]
 
 const Navbar = () => {
