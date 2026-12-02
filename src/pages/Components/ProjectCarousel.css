@@ -1,0 +1,405 @@
+/* ============================================================
+   3D cylindrical project carousel — neo-brutalism blue theme
+   ============================================================ */
+
+.project-carousel {
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+  margin-top: 0.25rem;
+}
+
+.carousel-shell {
+  position: relative;
+}
+
+.carousel-stage {
+  position: relative;
+  height: clamp(330px, 52vw, 560px);
+  overflow: hidden;
+  background: radial-gradient(
+    ellipse at 50% 42%,
+    #ffffff 0%,
+    #eef7ff 44%,
+    #dcecff 100%
+  );
+  border: 3px solid #000;
+  border-radius: 26px;
+  box-shadow: 8px 8px 0 #000, 12px 12px 0 #370be8;
+  cursor: grab;
+  touch-action: pan-y;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.carousel-stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  box-shadow: inset 0 0 100px rgba(0, 114, 255, 0.1);
+  border-radius: 23px;
+}
+
+.carousel-stage.is-dragging {
+  cursor: grabbing;
+}
+
+.carousel-stage canvas {
+  display: block;
+  touch-action: pan-y;
+}
+
+.carousel-hint {
+  position: absolute;
+  left: 50%;
+  bottom: 1rem;
+  z-index: 4;
+  transform: translateX(-50%);
+  padding: 0.32rem 0.7rem;
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #0b0b0b;
+  background: rgba(255, 255, 255, 0.88);
+  border: 2px solid #000;
+  border-radius: 999px;
+  box-shadow: 2px 2px 0 #000;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+/* ---------------- arrows ---------------- */
+
+.carousel-arrow {
+  position: absolute;
+  top: 50%;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  width: 2.9rem;
+  height: 2.9rem;
+  padding: 0;
+  color: #0b0b0b;
+  background: #fff;
+  border: 3px solid #000;
+  border-radius: 12px;
+  box-shadow: 3px 3px 0 #000, 5px 5px 0 #370be8;
+  cursor: pointer;
+  transform: translateY(-50%);
+  transition: transform 0.15s ease, box-shadow 0.15s ease,
+    background-color 0.2s ease;
+}
+
+.carousel-arrow--prev {
+  left: 0.75rem;
+}
+
+.carousel-arrow--next {
+  right: 0.75rem;
+}
+
+.carousel-arrow:hover {
+  background: #eef7ff;
+  transform: translateY(-50%) translate(-1px, -1px);
+  box-shadow: 4px 4px 0 #000, 7px 7px 0 #0092db;
+}
+
+.carousel-arrow:active {
+  transform: translateY(-50%) translate(2px, 2px);
+  box-shadow: 1px 1px 0 #000;
+}
+
+.carousel-arrow:focus-visible {
+  outline: 3px solid #00c6ff;
+  outline-offset: 3px;
+}
+
+.carousel-arrow svg {
+  width: 1.15rem;
+  height: 1.15rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ---------------- active project panel ---------------- */
+
+.carousel-panel {
+  display: grid;
+  gap: 1.15rem;
+  padding: clamp(1.1rem, 3vw, 1.6rem);
+  background: #fff;
+  border: 3px solid #000;
+  border-radius: 22px;
+  box-shadow: 5px 5px 0 #000, 8px 8px 0 #d2e4ff;
+}
+
+.carousel-kicker {
+  margin: 0;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #0072ff;
+}
+
+.carousel-panel h2 {
+  margin: 0.45rem 0 0;
+  font-size: clamp(1.35rem, 3.2vw, 1.85rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  color: #0b0b0b;
+}
+
+.carousel-desc {
+  margin: 0.55rem 0 0;
+  max-width: 40rem;
+  font-size: 0.88rem;
+  line-height: 1.7;
+  color: #4b5a75;
+}
+
+.carousel-tech {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0.85rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.carousel-tech li {
+  padding: 0.2rem 0.5rem;
+  font-size: 0.64rem;
+  font-weight: 700;
+  color: #0072ff;
+  background: #eef5ff;
+  border: 2px solid #cfe3ff;
+  border-radius: 999px;
+}
+
+.carousel-panel-side {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.carousel-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.carousel-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.6rem 0.85rem;
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-decoration: none;
+  border: 2.5px solid #000;
+  border-radius: 10px;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.carousel-btn svg {
+  width: 0.95rem;
+  height: 0.95rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.carousel-btn--ghost svg {
+  fill: currentColor;
+  stroke: none;
+}
+
+.carousel-btn--primary {
+  color: #fff;
+  background: linear-gradient(90deg, #00c6ff, #0072ff);
+  box-shadow: 3px 3px 0 #000;
+}
+
+.carousel-btn--primary:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 5px 5px 0 #000;
+}
+
+.carousel-btn--ghost {
+  color: #0b0b0b;
+  background: #fff;
+  box-shadow: 3px 3px 0 #370be8;
+}
+
+.carousel-btn--ghost:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 5px 5px 0 #370be8;
+}
+
+.carousel-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 #000;
+}
+
+.carousel-btn:focus-visible {
+  outline: 3px solid #00c6ff;
+  outline-offset: 3px;
+}
+
+.carousel-tip {
+  margin: 0;
+  max-width: 16rem;
+  font-size: 0.66rem;
+  line-height: 1.6;
+  color: #7b8aa6;
+}
+
+/* ---------------- pagination dots ---------------- */
+
+.carousel-dots {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+}
+
+.carousel-dot {
+  width: 0.62rem;
+  height: 0.62rem;
+  padding: 0;
+  background: #cfe0f7;
+  border: 2px solid #000;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: width 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.carousel-dot:hover {
+  background: #9ecbff;
+}
+
+.carousel-dot.is-active {
+  width: 1.9rem;
+  background: linear-gradient(90deg, #00c6ff, #0072ff);
+  box-shadow: 2px 2px 0 #000;
+}
+
+.carousel-dot:focus-visible {
+  outline: 3px solid #00c6ff;
+  outline-offset: 3px;
+}
+
+/* ---------------- loader ---------------- */
+
+.carousel-loader {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.55rem 0.85rem;
+  font-family: "Work Sans", sans-serif;
+  color: #0b0b0b;
+  background: #fff;
+  border: 3px solid #000;
+  border-radius: 12px;
+  box-shadow: 3px 3px 0 #000;
+  white-space: nowrap;
+}
+
+.carousel-loader span {
+  width: 0.9rem;
+  height: 0.9rem;
+  border: 2.5px solid #cfe3ff;
+  border-top-color: #0072ff;
+  border-radius: 50%;
+  animation: carouselSpin 0.7s linear infinite;
+}
+
+.carousel-loader p {
+  margin: 0;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+@keyframes carouselSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ---------------- breakpoints ---------------- */
+
+@media (min-width: 900px) {
+  .carousel-panel {
+    grid-template-columns: minmax(0, 1.35fr) minmax(15rem, 0.65fr);
+    align-items: end;
+    gap: 2rem;
+  }
+
+  .carousel-panel-side {
+    align-items: flex-end;
+    text-align: right;
+  }
+
+  .carousel-tip {
+    max-width: 15rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .carousel-stage {
+    border-radius: 22px;
+    box-shadow: 6px 6px 0 #000, 9px 9px 0 #370be8;
+  }
+
+  .carousel-arrow {
+    width: 2.35rem;
+    height: 2.35rem;
+    border-width: 2.5px;
+  }
+
+  .carousel-arrow--prev {
+    left: 0.5rem;
+  }
+
+  .carousel-arrow--next {
+    right: 0.5rem;
+  }
+
+  .carousel-hint {
+    bottom: 0.7rem;
+    font-size: 0.54rem;
+    letter-spacing: 0.1em;
+  }
+
+  .carousel-actions {
+    width: 100%;
+  }
+
+  .carousel-btn {
+    flex: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carousel-arrow,
+  .carousel-btn,
+  .carousel-dot {
+    transition: none;
+  }
+
+  .carousel-loader span {
+    animation-duration: 1.6s;
+  }
+}

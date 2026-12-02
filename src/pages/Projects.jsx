@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { project, projectCategories } from "../constants/index.js";
+import ProjectCarousel from "./Components/ProjectCarousel.jsx";
 import "./Projects.css";
 
 const Arrow = () => (
@@ -52,89 +53,107 @@ const Projects = () => {
           </div>
         </header>
 
-        <div className="pj-filter" role="group" aria-label="Filter projects">
-          {projectCategories.map((category) => (
-            <button
-              key={category}
-              type="button"
-              className={`pj-filter-btn${
-                active === category ? " is-active" : ""
-              }`}
-              aria-pressed={active === category}
-              onClick={() => setActive(category)}
-            >
-              {category}
-              <span className="pj-filter-count">
-                {category === "All"
-                  ? project.length
-                  : project.filter((item) => item.category === category).length}
-              </span>
-            </button>
-          ))}
-        </div>
+        <ProjectCarousel projects={project} />
 
-        <div className="pj-grid">
-          {visible.map((item) => (
-            <article
-              className={`pj-card${item.featured ? " is-featured" : ""}`}
-              key={item.title}
-            >
-              <div className="pj-media">
-                <img
-                  src={item.image}
-                  alt={`${item.title} preview`}
-                  loading="lazy"
-                  width="640"
-                  height="400"
-                />
-                <span className="pj-year">{item.year}</span>
-                <span className="pj-category">{item.category}</span>
-              </div>
+        <section className="pj-archive" aria-labelledby="pj-archive-title">
+          <div className="pj-archive-head">
+            <div>
+              <p className="pj-eyebrow">
+                <span className="pj-eyebrow-line" />
+                Archive
+              </p>
+              <h2 id="pj-archive-title">Browse all projects</h2>
+            </div>
+            <p className="pj-archive-note">
+              Prefer a flat view? Filter the full catalogue below.
+            </p>
+          </div>
 
-              <div className="pj-body">
-                <div className="pj-title-row">
-                  <h2>{item.title}</h2>
-                  {item.featured && (
-                    <span className="pj-featured-flag">Featured</span>
-                  )}
+          <div className="pj-filter" role="group" aria-label="Filter projects">
+            {projectCategories.map((category) => (
+              <button
+                key={category}
+                type="button"
+                className={`pj-filter-btn${
+                  active === category ? " is-active" : ""
+                }`}
+                aria-pressed={active === category}
+                onClick={() => setActive(category)}
+              >
+                {category}
+                <span className="pj-filter-count">
+                  {category === "All"
+                    ? project.length
+                    : project.filter((item) => item.category === category)
+                        .length}
+                </span>
+              </button>
+            ))}
+          </div>
+
+          <div className="pj-grid">
+            {visible.map((item) => (
+              <article
+                className={`pj-card${item.featured ? " is-featured" : ""}`}
+                key={item.title}
+              >
+                <div className="pj-media">
+                  <img
+                    src={item.image}
+                    alt={`${item.title} preview`}
+                    loading="lazy"
+                    width="640"
+                    height="400"
+                  />
+                  <span className="pj-year">{item.year}</span>
+                  <span className="pj-category">{item.category}</span>
                 </div>
 
-                <p className="pj-desc">{item.description}</p>
+                <div className="pj-body">
+                  <div className="pj-title-row">
+                    <h2>{item.title}</h2>
+                    {item.featured && (
+                      <span className="pj-featured-flag">Featured</span>
+                    )}
+                  </div>
 
-                <ul className="pj-tech" aria-label="Tech stack">
-                  {item.tech.map((tech) => (
-                    <li key={tech}>{tech}</li>
-                  ))}
-                </ul>
+                  <p className="pj-desc">{item.description}</p>
 
-                <div className="pj-actions">
-                  <a
-                    className="pj-link pj-link--solid"
-                    href={item.demo}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    Live demo <Arrow />
-                  </a>
-                  <a
-                    className="pj-link pj-link--ghost"
-                    href={item.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`${item.title} source on GitHub`}
-                  >
-                    <GithubMark />
-                    Code
-                  </a>
+                  <ul className="pj-tech" aria-label="Tech stack">
+                    {item.tech.map((tech) => (
+                      <li key={tech}>{tech}</li>
+                    ))}
+                  </ul>
+
+                  <div className="pj-actions">
+                    <a
+                      className="pj-link pj-link--solid"
+                      href={item.demo}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Live demo <Arrow />
+                    </a>
+                    <a
+                      className="pj-link pj-link--ghost"
+                      href={item.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`${item.title} source on GitHub`}
+                    >
+                      <GithubMark />
+                      Code
+                    </a>
+                  </div>
                 </div>
-              </div>
-            </article>
-          ))}
-        </div>
+              </article>
+            ))}
+          </div>
 
-        {visible.length === 0 && (
-          <p className="pj-empty">Nothing here yet — check another category.</p>
-        )}
+          {visible.length === 0 && (
+            <p className="pj-empty">Nothing here yet — check another category.</p>
+          )}
+        </section>
 
         <aside className="pj-cta">
           <div>

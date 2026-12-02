@@ -123,6 +123,37 @@
   color: #6b7a99;
 }
 
+/* ---------------- archive ---------------- */
+
+.pj-archive {
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+  padding-top: clamp(0.5rem, 2vw, 1rem);
+}
+
+.pj-archive-head {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.pj-archive-head h2 {
+  margin: 0.5rem 0 0;
+  font-size: clamp(1.4rem, 3.4vw, 1.95rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #0b0b0b;
+}
+
+.pj-archive-note {
+  margin: 0;
+  max-width: 26rem;
+  font-size: 0.82rem;
+  line-height: 1.6;
+  color: #6b7a99;
+}
+
 /* ---------------- filter ---------------- */
 
 .pj-filter {
@@ -492,6 +523,13 @@
 
   .pj-count {
     justify-self: end;
+  }
+
+  .pj-archive-head {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 2rem;
   }
 
   .pj-grid {
