@@ -1,0 +1,9 @@
+.contact-scene {
+  position: absolute;
+  inset: 0;
+}
+
+.contact-scene canvas {
+  display: block;
+  touch-action: pan-y;
+}

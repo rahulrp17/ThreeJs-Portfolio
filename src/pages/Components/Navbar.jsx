@@ -15,7 +15,6 @@ const Navbar = () => {
   const { pathname } = useLocation()
   const toggleRef = useRef(null)
   const panelRef = useRef(null)
-
   // close the menu whenever the route changes
   useEffect(() => {
     setIsOpen(false)
@@ -61,7 +60,9 @@ const Navbar = () => {
 
   return (
     <>
-      <header className="site-header">
+      <header
+        className={`site-header${pathname === "/" ? "" : " site-header--solid"}`}
+      >
         <NavLink to="/" className="site-brand" aria-label="Rahul — home">
           <img src={RR} alt="Rahul" />
         </NavLink>

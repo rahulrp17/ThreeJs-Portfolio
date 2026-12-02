@@ -1,0 +1,17 @@
+{
+  "0": "devDependencies",
+  "1": "dependencies",
+  "2": "constants/index.js",
+  "3": "App.jsx",
+  "4": "Contacts.jsx",
+  "5": "Home.jsx",
+  "6": "package.json",
+  "7": "React + Vite",
+  "8": "useAlert.js",
+  "9": "Alert.jsx",
+  "10": "eslint.config.js",
+  "11": "images/index.js",
+  "12": "tailwind.config.js",
+  "13": "tailwindcss",
+  "14": "vite.config.js"
+}

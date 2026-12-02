@@ -1,18 +1,29 @@
-import React from 'react'
-import { Link } from 'react-router-dom'
+import React from "react";
+import { Link } from "react-router-dom";
+import "./CTA.css";
 
 const CTA = () => {
   return (
-    <section className='cta w-full flex items-center md:flex-row flex-col sm:mt-16 mt-8 gap-7'>
-        <p className='cta-text  text-black-500 font-extrabold flex-1 text-3xl max-md:text-center'>
-            Have a project in mind? <br className='sm:block hidden'/>
-            let's build something together
+    <section className="cta-banner">
+      <div className="cta-copy">
+        <p className="cta-kicker">
+          <span className="cta-kicker-line" />
+          Have a project in mind?
         </p>
-        <Link to="/contact" className="text-white bg-gradient-to-r from-[#00c6ff] to-[#0072ff] focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm w-full sm:w-auto px-5 py-2.5 text-center">
-            contact
-        </Link>
-    </section>
-  )
-}
+        <p className="cta-text">Let&apos;s build something together.</p>
+        <p className="cta-sub">
+          A short brief is enough to start — I reply within 24 hours.
+        </p>
+      </div>
 
-export default CTA
+      <Link to="/contact" className="cta-btn">
+        Start a conversation
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M5 12h13M13 6l6 6-6 6" />
+        </svg>
+      </Link>
+    </section>
+  );
+};
+
+export default CTA;
