@@ -28,6 +28,7 @@ import authifyShot from "../assets/projects/authify.webp";
 import threejsPortfolio from "../assets/projects/threejs-portfolio.webp";
 import todoShot from "../assets/projects/todo.webp";
 import weatherShot from "../assets/projects/weather.webp";
+import rahul from "../assets/projects/rahul.webp";
 
 export const site = {
   name: "Rahul",
@@ -214,6 +215,23 @@ export const project = [
     features: ["Food ordering", "Shopping cart", "Product listing", "Responsive layout"],
     github: "https://github.com/rahulrp17/Food-Delivery",
     demo: "https://food-delivery-frontend-c5f4.onrender.com",
+  },
+  {
+    title: "Rahul-Portfolio",
+    category: "Frontend",
+    year: "2025",
+    image: rahul,
+    description:
+      "Animated portfolio built with React, Vite, Tailwind CSS and Framer Motion.",
+    tech: ["React", "Vite", "Tailwind", "Framer Motion"],
+    features: [
+      "Animated Portfolio",
+      "Responsive Design",
+      "Project Showcase",
+      "Contact Form",
+    ],
+    github: "https://github.com/rahulrp17/Rahul-Portfolio",
+    demo: "https://rahul-portfolio-krhj.onrender.com/",
   },
   {
     title: "Three.js Portfolio",
