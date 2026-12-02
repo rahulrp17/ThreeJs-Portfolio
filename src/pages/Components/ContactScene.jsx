@@ -1,49 +1,9 @@
-import React, { Suspense, useRef } from "react";
-import { Canvas, useFrame } from "@react-three/fiber";
+import React, { Suspense } from "react";
+import { Canvas } from "@react-three/fiber";
 import { Float, Sparkles } from "@react-three/drei";
 import Fox from "../models/Fox";
 import Loader from "./Loader";
 import "./ContactScene.css";
-
-function OrbitRings() {
-  const group = useRef();
-
-  useFrame((_, delta) => {
-    if (group.current) group.current.rotation.y += delta * 0.22;
-  });
-
-  return (
-    <group ref={group} position={[0, 0.45, -1.6]}>
-      <mesh rotation={[1.18, 0, 0]}>
-        <torusGeometry args={[2.35, 0.032, 16, 128]} />
-        <meshStandardMaterial
-          color="#370be8"
-          metalness={0.75}
-          roughness={0.3}
-        />
-      </mesh>
-
-      <mesh rotation={[0.42, 0.85, 1.12]}>
-        <torusGeometry args={[2.85, 0.02, 16, 128]} />
-        <meshStandardMaterial
-          color="#0092db"
-          metalness={0.7}
-          roughness={0.32}
-        />
-      </mesh>
-
-      <mesh>
-        <icosahedronGeometry args={[2.05, 1]} />
-        <meshBasicMaterial
-          color="#00c6ff"
-          wireframe
-          transparent
-          opacity={0.16}
-        />
-      </mesh>
-    </group>
-  );
-}
 
 function Platform() {
   return (
@@ -79,7 +39,6 @@ const ContactScene = ({ animation = "idle" }) => (
       />
 
       <Suspense fallback={<Loader />}>
-        <OrbitRings />
         <Platform />
         <Float speed={1.1} rotationIntensity={0.15} floatIntensity={0.55}>
           <Fox
