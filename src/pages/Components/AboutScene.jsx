@@ -1,4 +1,4 @@
-import React, { Suspense, useEffect, useMemo, useRef, useState } from "react";
+import React, { Suspense, useMemo, useRef, useState } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { Html, Sparkles, useGLTF } from "@react-three/drei";
 import * as THREE from "three";
@@ -21,7 +21,7 @@ function ModelLoader() {
   );
 }
 
-function AboutModel({ dragRef, autoSpin }) {
+function AboutModel({ dragRef }) {
   const groupRef = useRef();
   const { scene } = useGLTF(aboutModel);
 
@@ -49,7 +49,7 @@ function AboutModel({ dragRef, autoSpin }) {
     const dt = Math.min(delta, 0.05);
     const now = performance.now();
 
-    if (autoSpin && !state.dragging && now > state.resumeAt) {
+    if (!state.dragging && now > state.resumeAt) {
       state.target += AUTO_SPEED * dt;
     }
 
@@ -81,7 +81,6 @@ function AboutModel({ dragRef, autoSpin }) {
 
 const AboutScene = ({ className = "" }) => {
   const [dragging, setDragging] = useState(false);
-  const [reducedMotion, setReducedMotion] = useState(false);
   const dragRef = useRef({
     dragging: false,
     lastX: 0,
@@ -90,15 +89,6 @@ const AboutScene = ({ className = "" }) => {
     velocity: 0,
     resumeAt: 0,
   });
-
-  useEffect(() => {
-    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const update = () => setReducedMotion(media.matches);
-
-    update();
-    media.addEventListener("change", update);
-    return () => media.removeEventListener("change", update);
-  }, []);
 
   const handlePointerDown = (event) => {
     if (event.pointerType === "mouse" && event.button !== 0) return;
@@ -167,7 +157,7 @@ const AboutScene = ({ className = "" }) => {
         <pointLight position={[4, -4, 2]} intensity={1.1} color="#370be8" />
 
         <Suspense fallback={<ModelLoader />}>
-          <AboutModel dragRef={dragRef} autoSpin={!reducedMotion} />
+          <AboutModel dragRef={dragRef} />
           <Sparkles
             count={32}
             scale={6}

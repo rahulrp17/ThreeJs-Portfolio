@@ -341,7 +341,6 @@ function CarouselRing({
 const ProjectCarousel = ({ projects }) => {
   const [active, setActive] = useState(0);
   const [dragging, setDragging] = useState(false);
-  const [reducedMotion, setReducedMotion] = useState(false);
 
   const stageRef = useRef(null);
   const targetRef = useRef(0);
@@ -355,14 +354,6 @@ const ProjectCarousel = ({ projects }) => {
 
   const count = projects.length;
   const step = (Math.PI * 2) / count;
-
-  useEffect(() => {
-    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const update = () => setReducedMotion(media.matches);
-    update();
-    media.addEventListener("change", update);
-    return () => media.removeEventListener("change", update);
-  }, []);
 
   useEffect(
     () => () => {
@@ -521,7 +512,7 @@ const ProjectCarousel = ({ projects }) => {
               <CarouselRing
                 projects={projects}
                 controls={controls}
-                autoSpeed={reducedMotion ? 0 : AUTO_SPEED}
+                autoSpeed={AUTO_SPEED}
                 activeIndex={active}
               />
             </Suspense>
