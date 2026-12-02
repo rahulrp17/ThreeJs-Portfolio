@@ -214,6 +214,14 @@
 .about-scene {
   position: absolute;
   inset: 0;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.about-scene.is-dragging {
+  cursor: grabbing;
 }
 
 .about-scene canvas {
@@ -221,9 +229,65 @@
   touch-action: pan-y;
 }
 
+.about-spin-hint {
+  position: absolute;
+  left: 50%;
+  bottom: 0.9rem;
+  z-index: 3;
+  padding: 0.28rem 0.62rem;
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #0b0b0b;
+  background: rgba(255, 255, 255, 0.9);
+  border: 2px solid #000;
+  border-radius: 999px;
+  box-shadow: 2px 2px 0 #000;
+  transform: translateX(-50%);
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.about-loader {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.8rem;
+  font-family: "Work Sans", sans-serif;
+  white-space: nowrap;
+  color: #0b0b0b;
+  background: #fff;
+  border: 2.5px solid #000;
+  border-radius: 10px;
+  box-shadow: 3px 3px 0 #000;
+}
+
+.about-loader span {
+  width: 0.85rem;
+  height: 0.85rem;
+  border: 2.5px solid #cfe3ff;
+  border-top-color: #0072ff;
+  border-radius: 50%;
+  animation: aboutSpin 0.7s linear infinite;
+}
+
+.about-loader p {
+  margin: 0;
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+@keyframes aboutSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 .float-chip {
   position: absolute;
   z-index: 2;
+  pointer-events: none;
   padding: 0.34rem 0.7rem;
   font-size: 0.7rem;
   font-weight: 700;
@@ -651,5 +715,9 @@
   .skill-tile,
   .nb-btn {
     transition: none;
+  }
+
+  .about-loader span {
+    animation-duration: 1.6s;
   }
 }

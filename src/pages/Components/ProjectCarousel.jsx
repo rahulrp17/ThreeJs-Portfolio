@@ -18,6 +18,7 @@ const AUTO_SPEED = 0.16; // radians per second
 const DRAG_SPEED = 0.0055;
 const WHEEL_SPEED = 0.0035;
 const MAX_VELOCITY = 5;
+const RESUME_DELAY = 3000; // auto-spin pauses for 3s after user interaction
 
 const ArrowIcon = ({ direction = "right" }) => (
   <svg
@@ -385,7 +386,7 @@ const ProjectCarousel = ({ projects }) => {
 
       targetRef.current = current + difference;
       velocityRef.current = 0;
-      resumeAtRef.current = performance.now() + 2600;
+      resumeAtRef.current = performance.now() + RESUME_DELAY;
       setActive(safeIndex);
     },
     [count, step]
@@ -415,7 +416,7 @@ const ProjectCarousel = ({ projects }) => {
       draggingRef.current = false;
       setDragging(false);
       suppressClickRef.current = moved > 6;
-      resumeAtRef.current = performance.now() + 1800;
+      resumeAtRef.current = performance.now() + RESUME_DELAY;
 
       if (suppressTimerRef.current) {
         window.clearTimeout(suppressTimerRef.current);
@@ -442,7 +443,7 @@ const ProjectCarousel = ({ projects }) => {
           -MAX_VELOCITY,
           MAX_VELOCITY
         );
-        resumeAtRef.current = performance.now() + 1400;
+        resumeAtRef.current = performance.now() + RESUME_DELAY;
       }
     };
 
@@ -469,7 +470,7 @@ const ProjectCarousel = ({ projects }) => {
         -2.5,
         2.5
       );
-      resumeAtRef.current = performance.now() + 2200;
+      resumeAtRef.current = performance.now() + RESUME_DELAY;
     };
 
     stage.addEventListener("wheel", onWheel, { passive: false });
@@ -593,7 +594,7 @@ const ProjectCarousel = ({ projects }) => {
           </div>
 
           <p className="carousel-tip">
-            Hover to pause · click a card to bring it forward
+            Click to pause for 3s · drag or scroll to browse
           </p>
         </div>
       </div>
