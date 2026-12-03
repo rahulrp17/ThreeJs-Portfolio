@@ -1,0 +1,299 @@
+/* ------------------------------------------------------------------ */
+/*  3D loading cube — neo-brutalist blue theme                         */
+/* ------------------------------------------------------------------ */
+
+/* drei renders the Html wrapper inline; pin it to the viewport so the
+   loader is dead-centre on every device, regardless of the camera. */
+.svc-loader-overlay {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  transform: none !important;
+  pointer-events: none;
+  z-index: 60;
+}
+
+.svc-loader {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(1.7rem, 5vw, 2.2rem);
+  pointer-events: auto;
+  background: radial-gradient(
+    circle at 50% 42%,
+    #ffffff 0%,
+    #eef7ff 44%,
+    #dcecff 78%,
+    #d2e6ff 100%
+  );
+}
+
+/* ---------------- stage ---------------- */
+
+.svc-loader-stage {
+  --cube: 92px;
+  position: relative;
+  width: var(--cube);
+  height: var(--cube);
+  perspective: 620px;
+}
+
+.svc-loader-stage::before {
+  content: "";
+  position: absolute;
+  inset: -34%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(0, 198, 255, 0.22) 0%,
+    rgba(55, 11, 232, 0.1) 45%,
+    rgba(255, 255, 255, 0) 70%
+  );
+  filter: blur(9px);
+  animation: svc-glow-pulse 2.6s ease-in-out infinite;
+}
+
+.svc-loader-shadow {
+  position: absolute;
+  left: 50%;
+  bottom: -19px;
+  width: 74%;
+  height: 16px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(6, 18, 43, 0.34) 0%,
+    rgba(6, 18, 43, 0.12) 48%,
+    rgba(6, 18, 43, 0) 74%
+  );
+  filter: blur(2px);
+  animation: svc-shadow-breathe 2.6s ease-in-out infinite;
+}
+
+/* ---------------- solid cube ---------------- */
+
+.svc-loader-cube {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transform: rotateX(-20deg) rotateY(32deg);
+  animation: svc-cube-spin 4.2s cubic-bezier(0.55, 0.05, 0.45, 0.95) infinite;
+}
+
+.svc-loader-face {
+  position: absolute;
+  inset: 0;
+  display: block;
+  box-sizing: border-box;
+  border: 3px solid #000;
+  border-radius: 10px;
+  background: linear-gradient(140deg, #00c6ff 0%, #0072ff 62%, #0053d6 100%);
+  box-shadow: inset 0 0 22px rgba(255, 255, 255, 0.38);
+  backface-visibility: hidden;
+}
+
+.svc-loader-face::after {
+  content: "";
+  position: absolute;
+  inset: 9px;
+  border: 2px dashed rgba(255, 255, 255, 0.6);
+  border-radius: 8px;
+}
+
+.svc-loader-face--front {
+  transform: translateZ(calc(var(--cube) / 2));
+}
+
+.svc-loader-face--back {
+  transform: rotateY(180deg) translateZ(calc(var(--cube) / 2));
+}
+
+.svc-loader-face--right {
+  transform: rotateY(90deg) translateZ(calc(var(--cube) / 2));
+}
+
+.svc-loader-face--left {
+  transform: rotateY(-90deg) translateZ(calc(var(--cube) / 2));
+}
+
+.svc-loader-face--top {
+  transform: rotateX(90deg) translateZ(calc(var(--cube) / 2));
+}
+
+.svc-loader-face--bottom {
+  transform: rotateX(-90deg) translateZ(calc(var(--cube) / 2));
+}
+
+/* ---------------- ghost cube behind ---------------- */
+
+.svc-loader-ghost {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transform: rotateX(16deg) rotateY(-26deg);
+  animation: svc-ghost-spin 5.6s linear infinite;
+}
+
+.svc-loader-ghost-face {
+  position: absolute;
+  inset: -14px;
+  display: block;
+  box-sizing: border-box;
+  border: 2px dashed rgba(0, 114, 255, 0.42);
+  border-radius: 16px;
+}
+
+.svc-loader-ghost-face--front {
+  transform: translateZ(calc(var(--cube) / 2 + 14px));
+}
+
+.svc-loader-ghost-face--back {
+  transform: rotateY(180deg) translateZ(calc(var(--cube) / 2 + 14px));
+}
+
+.svc-loader-ghost-face--right {
+  transform: rotateY(90deg) translateZ(calc(var(--cube) / 2 + 14px));
+}
+
+.svc-loader-ghost-face--left {
+  transform: rotateY(-90deg) translateZ(calc(var(--cube) / 2 + 14px));
+}
+
+.svc-loader-ghost-face--top {
+  transform: rotateX(90deg) translateZ(calc(var(--cube) / 2 + 14px));
+}
+
+.svc-loader-ghost-face--bottom {
+  transform: rotateX(-90deg) translateZ(calc(var(--cube) / 2 + 14px));
+}
+
+/* ---------------- caption ---------------- */
+
+.svc-loader-text {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.1rem;
+  margin: 0;
+  padding: 0.5rem 1rem;
+  font-family: "Work Sans", "Segoe UI", system-ui, sans-serif;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #0b0b0b;
+  background: #ffffff;
+  border: 3px solid #000;
+  border-radius: 10px;
+  box-shadow: 4px 4px 0 #000, 6px 6px 0 #370be8;
+}
+
+.svc-loader-dots {
+  display: inline-flex;
+}
+
+.svc-loader-dots span {
+  animation: svc-dot-fade 1.4s ease-in-out infinite;
+}
+
+.svc-loader-dots span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.svc-loader-dots span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+/* ---------------- motion ---------------- */
+
+@keyframes svc-cube-spin {
+  0% {
+    transform: rotateX(-22deg) rotateY(32deg) rotateZ(0deg);
+  }
+  50% {
+    transform: rotateX(22deg) rotateY(212deg) rotateZ(8deg);
+  }
+  100% {
+    transform: rotateX(-22deg) rotateY(392deg) rotateZ(0deg);
+  }
+}
+
+@keyframes svc-ghost-spin {
+  0% {
+    transform: rotateX(18deg) rotateY(392deg);
+  }
+  100% {
+    transform: rotateX(18deg) rotateY(32deg);
+  }
+}
+
+@keyframes svc-shadow-breathe {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: translateX(-50%) scaleX(0.9);
+  }
+  50% {
+    opacity: 0.9;
+    transform: translateX(-50%) scaleX(1.06);
+  }
+}
+
+@keyframes svc-glow-pulse {
+  0%,
+  100% {
+    opacity: 0.6;
+    transform: scale(0.94);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+}
+
+@keyframes svc-dot-fade {
+  0%,
+  100% {
+    opacity: 0.2;
+  }
+  40% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .svc-loader-cube,
+  .svc-loader-ghost,
+  .svc-loader-shadow,
+  .svc-loader-stage::before,
+  .svc-loader-dots span {
+    animation: none;
+  }
+}
+
+@media (min-width: 1024px) {
+  .svc-loader-stage {
+    --cube: 112px;
+  }
+
+  .svc-loader {
+    gap: 2.4rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .svc-loader-stage {
+    --cube: 78px;
+  }
+
+  .svc-loader-text {
+    font-size: 0.6rem;
+    letter-spacing: 0.18em;
+  }
+}
