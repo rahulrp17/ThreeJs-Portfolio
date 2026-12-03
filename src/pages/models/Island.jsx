@@ -9,6 +9,7 @@ function Island({
   isRotating,
   setIsRotating,
   setCurrentStage,
+  spinStateRef,
   
   ...props
 }) {
@@ -21,14 +22,23 @@ function Island({
   const lastX = useRef(0);
   // Use a ref for rotation speed
   const rotationSpeed = useRef(0);
+  // Idle auto-spin: pauses for a moment whenever the user interacts
+  const autoPauseUntil = useRef(0);
+  const AUTO_RESUME_MS = 3000;
+  const AUTO_SPEED = 0.16; // radians per second
   // Define a damping factor to control rotation damping
   const dampingFactor = 0.95;
+
+  const pauseAutoRotate = () => {
+    autoPauseUntil.current = performance.now() + AUTO_RESUME_MS;
+  };
 
   // Handle pointer (mouse or touch) down event
   const handlePointerDown = (event) => {
     event.stopPropagation();
     event.preventDefault();
     setIsRotating(true);
+    pauseAutoRotate();
 
     // Calculate the clientX based on whether it's a touch event or a mouse event
     const clientX = event.touches ? event.touches[0].clientX : event.clientX;
@@ -42,6 +52,7 @@ function Island({
     event.stopPropagation();
     event.preventDefault();
     setIsRotating(false);
+    pauseAutoRotate();
   };
 
   // Handle pointer (mouse or touch) move event
@@ -71,11 +82,13 @@ function Island({
   const handleKeyDown = (event) => {
     if (event.key === "ArrowLeft") {
       if (!isRotating) setIsRotating(true);
+      pauseAutoRotate();
 
       islandRef.current.rotation.y += 0.005 * Math.PI;
       rotationSpeed.current = 0.007;
     } else if (event.key === "ArrowRight") {
       if (!isRotating) setIsRotating(true);
+      pauseAutoRotate();
 
       islandRef.current.rotation.y -= 0.005 * Math.PI;
       rotationSpeed.current = -0.007;
@@ -86,6 +99,7 @@ function Island({
   const handleKeyUp = (event) => {
     if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
       setIsRotating(false);
+      pauseAutoRotate();
     }
   };
 
@@ -94,6 +108,7 @@ function Island({
     e.stopPropagation();
     e.preventDefault();
     setIsRotating(true);
+    pauseAutoRotate();
   
     const clientX = e.touches ? e.touches[0].clientX : e.clientX;
     lastX.current = clientX;
@@ -103,6 +118,7 @@ function Island({
     e.stopPropagation();
     e.preventDefault();
     setIsRotating(false);
+    pauseAutoRotate();
   }
   
   const handleTouchMove = (e) => {
@@ -145,7 +161,11 @@ function Island({
   }, [gl, handlePointerDown, handlePointerUp, handlePointerMove]);
 
   // This function is called on each frame update
-  useFrame(() => {
+  useFrame((_, delta) => {
+    const dt = Math.min(delta, 0.05);
+
+    let autoActive = false;
+
     // If not rotating, apply damping to slow down the rotation (smoothly)
     if (!isRotating) {
       // Apply damping factor
@@ -157,46 +177,51 @@ function Island({
       }
 
       islandRef.current.rotation.y += rotationSpeed.current;
-    } else {
-      // When rotating, determine the current stage based on island's orientation
-      const rotation = islandRef.current.rotation.y;
 
-      /**
-       * Normalize the rotation value to ensure it stays within the range [0, 2 * Math.PI].
-       * The goal is to ensure that the rotation value remains within a specific range to
-       * prevent potential issues with very large or negative rotation values.
-       *  Here's a step-by-step explanation of what this code does:
-       *  1. rotation % (2 * Math.PI) calculates the remainder of the rotation value when divided
-       *     by 2 * Math.PI. This essentially wraps the rotation value around once it reaches a
-       *     full circle (360 degrees) so that it stays within the range of 0 to 2 * Math.PI.
-       *  2. (rotation % (2 * Math.PI)) + 2 * Math.PI adds 2 * Math.PI to the result from step 1.
-       *     This is done to ensure that the value remains positive and within the range of
-       *     0 to 2 * Math.PI even if it was negative after the modulo operation in step 1.
-       *  3. Finally, ((rotation % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI) applies another
-       *     modulo operation to the value obtained in step 2. This step guarantees that the value
-       *     always stays within the range of 0 to 2 * Math.PI, which is equivalent to a full
-       *     circle in radians.
-       */
-      const normalizedRotation =
-        ((rotation % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI);
-
-      // Set the current stage based on the island's orientation
-      switch (true) {
-        case normalizedRotation >= 5.45 && normalizedRotation <= 5.85:
-          setCurrentStage(4);
-          break;
-        case normalizedRotation >= 0.85 && normalizedRotation <= 1.3:
-          setCurrentStage(3);
-          break;
-        case normalizedRotation >= 2.4 && normalizedRotation <= 2.6:
-          setCurrentStage(2);
-          break;
-        case normalizedRotation >= 4.25 && normalizedRotation <= 4.75:
-          setCurrentStage(1);
-          break;
-        default:
-          setCurrentStage(null);
+      // Gentle idle spin, right to left. It pauses for 3s after the user
+      // interacts, then picks up again on its own.
+      autoActive = performance.now() > autoPauseUntil.current;
+      if (autoActive) {
+        islandRef.current.rotation.y -= AUTO_SPEED * dt;
       }
+    }
+
+    // Let the plane know the island is turning, so its animation can run
+    // during the idle spin as well as a drag.
+    if (spinStateRef?.current) {
+      spinStateRef.current.spinning =
+        isRotating || autoActive || Math.abs(rotationSpeed.current) > 0.001;
+    }
+
+    // Determine the current stage from the island's orientation, whether it
+    // is being dragged or spinning on its own, so the info card stays in
+    // sync with the face that is showing.
+    const rotation = islandRef.current.rotation.y;
+
+    /**
+     * Normalize the rotation value to ensure it stays within the range [0, 2 * Math.PI].
+     * This keeps the value from growing without bound and makes the stage
+     * check below independent of how many turns the island has done.
+     */
+    const normalizedRotation =
+      ((rotation % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI);
+
+    // Set the current stage based on the island's orientation
+    switch (true) {
+      case normalizedRotation >= 5.45 && normalizedRotation <= 5.85:
+        setCurrentStage(4);
+        break;
+      case normalizedRotation >= 0.85 && normalizedRotation <= 1.3:
+        setCurrentStage(3);
+        break;
+      case normalizedRotation >= 2.4 && normalizedRotation <= 2.6:
+        setCurrentStage(2);
+        break;
+      case normalizedRotation >= 4.25 && normalizedRotation <= 4.75:
+        setCurrentStage(1);
+        break;
+      default:
+        setCurrentStage(null);
     }
   });
 

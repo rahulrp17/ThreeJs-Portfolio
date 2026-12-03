@@ -23,6 +23,10 @@ const Home = () => {
   const [currentStage, setCurrentStage] = useState(1);
   const [isPlayingMusic, setIsPlayingMusic] = useState(false);
 
+  // Shared between the island and the plane: true whenever the island is
+  // actually turning (drag, inertia or idle spin).
+  const spinStateRef = useRef({ spinning: false });
+
   // pause music when the tab is hidden or the component unmounts
   useEffect(() => {
     const audio = audioRef.current;
@@ -105,10 +109,11 @@ const Home = () => {
             intensity={1}
           />
           <Bird />
-          <Sky isRotating={isRotating} />
+          <Sky isRotating={isRotating} spinStateRef={spinStateRef} />
           <Island
             isRotating={isRotating}
             setIsRotating={setIsRotating}
+            spinStateRef={spinStateRef}
             screenScale={islandScale}
             position={islandPosition}
             rotation={[0.1, 4.7077, 0]}
@@ -117,6 +122,7 @@ const Home = () => {
           />
           <Plane
             isRotating={isRotating}
+            spinStateRef={spinStateRef}
             rotation={[0, 20.1, 0]}
             scale={planeScale}
             position={planePosition}
