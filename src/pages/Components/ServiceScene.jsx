@@ -317,9 +317,14 @@ function ServiceCard({
 
   const handleClick = (event) => {
     event.stopPropagation();
-    if (movedRef.current > 9) return;
-    const relative = Math.abs(wrapPi(angle - spinRef.current.rotation));
-    if (relative > step * 0.62) return; // only the card you can see is a target
+    if (movedRef.current > 9) return; // that was a drag, not a tap
+
+    // The ring group is rotated by +rotation, so a card's world angle is
+    // angle + rotation. Zero is the card facing the camera.
+    const relative = Math.abs(wrapPi(angle + spinRef.current.rotation));
+    // Cards up to the far sides of the ring are clickable; only the ones
+    // hidden round the back are ignored.
+    if (relative > 2.5) return;
     onSelect(index);
   };
 
