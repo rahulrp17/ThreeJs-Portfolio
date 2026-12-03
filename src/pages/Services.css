@@ -20,7 +20,7 @@
   filter: blur(90px);
 }
 
-.services-page::before {
+/* .services-page::before {
   width: 34rem;
   height: 34rem;
   top: -9rem;
@@ -34,7 +34,7 @@
   bottom: 6rem;
   left: -13rem;
   background: rgba(55, 11, 232, 0.1);
-}
+} */
 
 .services-wrap {
   max-width: 76rem;

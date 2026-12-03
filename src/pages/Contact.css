@@ -20,7 +20,7 @@
   filter: blur(90px);
 }
 
-.contact-page::before {
+/* .contact-page::before {
   width: 32rem;
   height: 32rem;
   top: -9rem;
@@ -34,7 +34,7 @@
   bottom: 0;
   right: -12rem;
   background: rgba(55, 11, 232, 0.1);
-}
+} */
 
 .contact-wrap {
   max-width: 76rem;

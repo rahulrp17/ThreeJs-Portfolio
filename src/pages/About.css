@@ -19,7 +19,7 @@
   filter: blur(90px);
 }
 
-.about-page::before {
+/* .about-page::before {
   width: 34rem;
   height: 34rem;
   top: -8rem;
@@ -33,7 +33,7 @@
   bottom: 2rem;
   left: -12rem;
   background: rgba(55, 11, 232, 0.1);
-}
+} */
 
 .about-wrap {
   max-width: 74rem;
