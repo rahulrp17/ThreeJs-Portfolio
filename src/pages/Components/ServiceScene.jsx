@@ -563,7 +563,9 @@ function Scene({
     const now = performance.now();
 
     if (!state.dragging && now > state.resumeAt && now > state.nextAutoAt) {
-      state.target += step;
+      // Auto-advance right to left: step the ring backwards so the
+      // front card exits to the left and the next one enters from the right.
+      state.target -= step;
       state.nextAutoAt = now + AUTO_INTERVAL;
     }
 
@@ -596,8 +598,10 @@ function Scene({
     );
     camera.lookAt(0, -0.02, 0);
 
+    // The ring group is rotated by +rotation, so the card at world angle
+    // zero is the one sitting at local angle -rotation.
     const centered =
-      ((Math.round(state.rotation / step) % services.length) +
+      ((Math.round(-state.rotation / step) % services.length) +
         services.length) %
       services.length;
 
@@ -765,7 +769,8 @@ const ServiceScene = ({
     onSelect(index);
 
     const state = spinRef.current;
-    const desired = panelAngle(index, total);
+    // Ring group rotation of -angle puts that card at world angle zero.
+    const desired = -panelAngle(index, total);
     const delta = wrapPi(desired - state.target);
 
     state.target += delta;
