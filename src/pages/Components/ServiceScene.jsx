@@ -12,9 +12,9 @@ import * as THREE from "three";
 /*  tuning                                                             */
 /* ------------------------------------------------------------------ */
 
-const AUTO_INTERVAL = 3600; // advance one card every ~3.6s
+const AUTO_INTERVAL = 2000; // advance one card every ~2s
 const DRAG_SPEED = 0.0072; // radians of ring rotation per dragged pixel
-const RESUME_DELAY = 3000; // pause the ring for 3s after a drag or a pick
+const RESUME_DELAY = 2500; // pause the ring for 2.5s after a drag or a pick
 
 const RADIUS = 3.05; // how far the cards sit from the ring centre
 const CARD_H = 2.3;

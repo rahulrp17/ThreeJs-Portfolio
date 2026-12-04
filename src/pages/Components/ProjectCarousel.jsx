@@ -251,7 +251,10 @@ function CarouselRing({
       !pausedRef.current &&
       now > resumeAtRef.current
     ) {
-      targetRef.current += autoSpeed * dt;
+      // Auto-advance right to left only: step the ring backwards so cards
+      // travel right -> left, matching the rest of the site. Drag/inertia
+      // keep their original direction.
+      targetRef.current -= autoSpeed * dt;
     }
 
     if (!draggingRef.current && Math.abs(velocityRef.current) > 0.0005) {

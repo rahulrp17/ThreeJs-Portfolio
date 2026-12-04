@@ -4,10 +4,10 @@ import { Html, Sparkles, useGLTF } from "@react-three/drei";
 import * as THREE from "three";
 import aboutModel from "../../assets/images/about.glb";
 
-const MODEL_SIZE = 3.1;
+const MODEL_SIZE = 3.4;
 const AUTO_SPEED = 0.36; // radians per second
 const DRAG_SPEED = 0.009;
-const RESUME_DELAY = 3000; // pause auto-spin for 3s after a drag
+const RESUME_DELAY = 2500; // pause auto-spin for 2.5s after a drag
 const MAX_DRAG_VELOCITY = 2.2;
 
 function ModelLoader() {
